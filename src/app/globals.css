@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Boulangerie Pâtisserie TOM — Design System
+   Dark-luxury Parisian-meets-Bamako editorial aesthetic
+   ========================================================================== */
+
+@theme {
+  /* Canvas — Deep Espresso Cocoa */
+  --color-canvas: #0e0a08;
+  --color-canvas-2: #15100c;
+
+  /* Elevated Floating Panels — Warm Dark Roast */
+  --color-panel: #1e1712;
+  --color-panel-2: #241b14;
+
+  /* Artisan Accents */
+  --color-gold: #dab06c; /* Golden Brioche / Warm Brass */
+  --color-gold-bright: #e8c48d;
+  --color-caramel: #c48349; /* Caramel Crust */
+  --color-sage: #4f9a75; /* Fresh Sage — 24/7 status */
+  --color-sage-bright: #6cbf94;
+
+  /* Crisp Cream Typography */
+  --color-cream: #f8f3ea;
+  --color-cream-muted: #bcae9e;
+  --color-cream-dim: #8d7f6f;
+
+  /* Hairline borders */
+  --color-hairline: rgba(218, 176, 108, 0.22);
+  --color-hairline-soft: rgba(218, 176, 108, 0.12);
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --shadow-panel: 0 1px 0 0 rgba(218, 176, 108, 0.06) inset,
+    0 18px 40px -12px rgba(0, 0, 0, 0.65), 0 4px 12px -2px rgba(0, 0, 0, 0.5);
+  --shadow-panel-lg: 0 1px 0 0 rgba(218, 176, 108, 0.07) inset,
+    0 32px 80px -16px rgba(0, 0, 0, 0.75), 0 8px 24px -4px rgba(0, 0, 0, 0.55);
+  --shadow-gold-glow: 0 0 0 1px rgba(218, 176, 108, 0.35),
+    0 10px 40px -6px rgba(218, 176, 108, 0.35);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-shimmer: shimmer 2.6s linear infinite;
+  --animate-beam: beam 6s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 11s ease-in-out infinite;
+  --animate-pulse-sage: pulse-sage 2.4s ease-in-out infinite;
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: 200% center;
+  }
+  to {
+    background-position: -200% center;
+  }
+}
+@keyframes beam {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+@keyframes pulse-sage {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(79, 154, 117, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(79, 154, 117, 0);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(218, 176, 108, 0.32);
+  color: #fff8ec;
+}
+
+/* Warm grain + vignette atmosphere over the canvas */
+.canvas-atmosphere::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      1200px 700px at 85% -10%,
+      rgba(196, 131, 73, 0.09),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 600px at -10% 25%,
+      rgba(79, 154, 117, 0.045),
+      transparent 60%
+    ),
+    radial-gradient(
+      1400px 900px at 50% 120%,
+      rgba(218, 176, 108, 0.05),
+      transparent 55%
+    );
+}
+
+/* Editorial display type helpers */
+.display-1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.75rem, 6.5vw, 5.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+.display-2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+.display-3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1.15;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.hairline-panel {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--color-panel) 96%, #fff 1%),
+    var(--color-panel)
+  );
+  border: 1px solid var(--color-hairline);
+  box-shadow: var(--shadow-panel);
+}
+
+.gold-text {
+  background: linear-gradient(
+    120deg,
+    #f3d9a4 0%,
+    var(--color-gold) 38%,
+    #b9884e 62%,
+    var(--color-gold-bright) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Marquee pause on hover / focus (Magic UI marquee pattern) */
+.marquee-paused:hover .marquee-track,
+.marquee-paused:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Custom scrollbar, warm brass thumb */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-canvas-2);
+}
+::-webkit-scrollbar-thumb {
+  background: #3a2e22;
+  border-radius: 8px;
+  border: 2px solid var(--color-canvas-2);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #57452f;
+}
+
+/* Focus visibility for keyboard nav */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
