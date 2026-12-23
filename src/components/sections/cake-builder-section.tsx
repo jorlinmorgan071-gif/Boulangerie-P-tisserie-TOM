@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { ChevronLeft, ChevronRight, MessageCircle, Sparkles } from "lucide-react";
 import {
   CAKE_DELIVERY_FEE_FCFA,
@@ -31,6 +31,7 @@ import { formatFcfa } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 import { useToday } from "@/lib/use-client-date";
 import type { DictKey } from "@/lib/i18n";
+import { getBlur } from "@/lib/blur";
 
 const STEPS: DictKey[] = [
   "cakeStep1Title",
@@ -137,6 +138,9 @@ export function CakeBuilderSection() {
           alt=""
           fill
           sizes="33vw"
+          placeholder="blur"
+          blurDataURL={getBlur("/images/cake-wedding.jpg")}
+          quality={80}
           className="object-cover [mask-image:linear-gradient(to_left,black,transparent)]"
         />
       </div>
@@ -381,6 +385,9 @@ export function CakeBuilderSection() {
                   alt={lang === "fr" ? "Gâteau sur-mesure — estimation" : "Custom cake — estimate"}
                   fill
                   sizes="360px"
+                  placeholder="blur"
+                  blurDataURL={getBlur("/images/cake-elegant.jpg")}
+                  quality={80}
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-panel via-panel/20 to-transparent" />

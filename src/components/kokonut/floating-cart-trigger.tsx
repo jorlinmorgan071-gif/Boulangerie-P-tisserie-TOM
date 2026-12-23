@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { ShoppingBasket, MessageCircle, Phone } from "lucide-react";
 import { useCart } from "@/components/providers/cart-provider";
 import { useLanguage } from "@/components/providers/language-provider";
@@ -27,7 +27,7 @@ export function FloatingCartTrigger() {
       <motion.a
         href={telUrl}
         aria-label={`${t("navOrder")} — ${VERIFIED.phone}`}
-        className="hairline-panel grid h-11 w-11 place-items-center rounded-full text-gold transition-colors hover:border-gold/50"
+        className="glass-tactile grid h-11 w-11 place-items-center rounded-full text-gold"
         initial={false}
         whileHover={reduced ? undefined : { scale: 1.06 }}
         whileTap={reduced ? undefined : { scale: 0.94 }}
@@ -39,7 +39,7 @@ export function FloatingCartTrigger() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp conciergerie"
-        className="hairline-panel grid h-11 w-11 place-items-center rounded-full text-sage-bright transition-colors hover:border-sage/50"
+        className="glass-tactile grid h-11 w-11 place-items-center rounded-full text-sage-bright"
         initial={false}
         whileHover={reduced ? undefined : { scale: 1.06 }}
         whileTap={reduced ? undefined : { scale: 0.94 }}
@@ -53,7 +53,7 @@ export function FloatingCartTrigger() {
         className={cn(
           "group relative flex h-14 items-center gap-3 rounded-full pl-4 pr-5 font-semibold",
           "bg-gradient-to-b from-[#e7c285] to-[#c9995a] text-[#231809]",
-          "shadow-[0_10px_30px_-6px_rgba(218,176,108,0.5)] transition-shadow hover:shadow-[0_16px_44px_-6px_rgba(218,176,108,0.65)]"
+          "shadow-[inset_0_1px_0_rgba(255,248,236,0.45),inset_0_-1px_0_rgba(94,58,18,0.32),0_10px_30px_-6px_rgba(218,176,108,0.5)] transition-[box-shadow] duration-300 ease-[var(--ease-lux)] hover:shadow-[inset_0_1px_0_rgba(255,248,236,0.5),0_16px_44px_-6px_rgba(218,176,108,0.65)]"
         )}
         initial={false}
         whileHover={reduced ? undefined : { scale: 1.04 }}

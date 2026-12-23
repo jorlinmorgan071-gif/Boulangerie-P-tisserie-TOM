@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowRight,
   Cake,
@@ -255,7 +255,7 @@ export function CartDrawer() {
                     <a
                       href="#carte"
                       onClick={() => setOpen(false)}
-                      className="inline-flex h-10 items-center rounded-full bg-gradient-to-b from-[#e7c285] to-[#c9995a] px-5 text-sm font-semibold text-[#231809] transition-all hover:brightness-105 focus-visible:outline-2 focus-visible:outline-gold"
+                      className="inline-flex h-10 items-center rounded-full bg-gradient-to-b from-[#e7c285] to-[#c9995a] px-5 text-sm font-semibold text-[#231809] shadow-[inset_0_1px_0_rgba(255,248,236,0.42),inset_0_-1px_0_rgba(94,58,18,0.3)] transition-[box-shadow,filter,transform] duration-300 ease-[var(--ease-lux)] hover:brightness-105 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-gold"
                     >
                       {t("cartBrowse")}
                     </a>

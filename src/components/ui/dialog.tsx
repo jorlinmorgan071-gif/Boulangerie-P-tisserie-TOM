@@ -3,6 +3,7 @@
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
+import { LenisScrollLock } from "@/components/motion/smooth-scroll";
 import { cn } from "@/lib/utils";
 
 const Dialog = DialogPrimitive.Root;
@@ -17,7 +18,7 @@ const DialogOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      "fixed inset-0 z-[80] bg-black/75 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+      "modal-overlay fixed inset-0 z-[80] bg-black/75 backdrop-blur-[2px]",
       className
     )}
     {...props}
@@ -36,17 +37,18 @@ const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "hairline-panel fixed left-1/2 top-1/2 z-[90] w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-2xl p-0 shadow-panel-lg",
-        "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 duration-300",
+        "modal-centered glass-panel glass-blur fixed left-1/2 top-1/2 z-[90] max-h-[calc(100vh-4rem)] w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-2xl p-0",
         className
       )}
+      data-lenis-prevent
       {...props}
     >
+      <LenisScrollLock />
       {children}
       {showClose && (
         <DialogPrimitive.Close
           aria-label="Fermer"
-          className="absolute right-4 top-4 z-10 rounded-full border border-hairline bg-canvas/70 p-2 text-cream-muted transition-colors hover:border-gold/50 hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          className="glass-tactile absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full text-cream-muted transition-colors duration-300 ease-[var(--ease-lux)] hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
         >
           <X className="h-4 w-4" aria-hidden />
         </DialogPrimitive.Close>

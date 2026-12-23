@@ -3,11 +3,15 @@
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
+import { LenisScrollLock } from "@/components/motion/smooth-scroll";
 import { cn } from "@/lib/utils";
 
 /**
  * shadcn-style Sheet (slide-over drawer) built on the Radix Dialog
- * primitive — used for the persistent cart drawer.
+ * primitive — used for the persistent cart drawer. Slides in with a
+ * soft luxury curve; Lenis page scroll freezes while it is open and the
+ * body carries data-lenis-prevent so the drawer's own scroll stays
+ * native.
  */
 
 const Sheet = DialogPrimitive.Root;
@@ -22,8 +26,7 @@ const SheetOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      "fixed inset-0 z-[80] bg-black/70 backdrop-blur-[2px]",
-      "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 duration-300",
+      "modal-overlay fixed inset-0 z-[80] bg-black/70 backdrop-blur-[2px]",
       className
     )}
     {...props}
@@ -40,16 +43,16 @@ const SheetContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed inset-y-0 right-0 z-[90] flex h-full w-full max-w-md flex-col border-l border-hairline bg-panel shadow-panel-lg outline-none",
-        "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right duration-300 ease-[var(--ease-lux)]",
+        "modal-drawer-right fixed inset-y-0 right-0 z-[90] flex h-full w-full max-w-md flex-col border-l border-hairline bg-panel/95 glass-blur shadow-panel-lg outline-none",
         className
       )}
       {...props}
     >
+      <LenisScrollLock />
       {children}
       <DialogPrimitive.Close
         aria-label="Fermer le panier"
-        className="absolute right-4 top-4 rounded-full border border-hairline bg-canvas/70 p-2 text-cream-muted transition-colors hover:border-gold/50 hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+        className="glass-tactile absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full text-cream-muted transition-colors duration-300 ease-[var(--ease-lux)] hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
       >
         <X className="h-4 w-4" aria-hidden />
       </DialogPrimitive.Close>
@@ -90,7 +93,11 @@ const SheetDescription = React.forwardRef<
 SheetDescription.displayName = "SheetDescription";
 
 const SheetBody = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain p-5", className)} {...props} />
+  <div
+    data-lenis-prevent
+    className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain p-5", className)}
+    {...props}
+  />
 );
 
 const SheetFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (

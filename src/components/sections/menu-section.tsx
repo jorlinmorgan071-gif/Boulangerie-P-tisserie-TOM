@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { Plus, Sparkles, Wheat, Croissant, CakeSlice, CupSoda, LayoutGrid } from "lucide-react";
 import type { Product, ProductCategory } from "@/types/store";
 import { useCart } from "@/components/providers/cart-provider";
@@ -23,6 +23,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { cn, formatFcfa } from "@/lib/utils";
+import { getBlur } from "@/lib/blur";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
 const CATEGORY_ICONS: Record<ProductCategory["id"], React.ElementType> = {
@@ -189,7 +190,7 @@ function ProductCard({
 
   return (
     <TiltCard className="h-full">
-      <article className="hairline-panel group relative flex h-full flex-col overflow-hidden rounded-2xl transition-shadow duration-500 hover:shadow-panel-lg">
+      <article className="glass-panel group relative flex h-full flex-col overflow-hidden rounded-2xl transition-[box-shadow,transform] duration-500 ease-[var(--ease-lux)] hover:-translate-y-1 hover:shadow-panel-lg">
         {product.isSignature && <BorderBeam duration={7} className="rounded-2xl" />}
 
         <button
@@ -198,13 +199,18 @@ function ProductCard({
           className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden focus-visible:outline-none"
           aria-label={`${t("menuQuickView")} — ${name}`}
         >
-          <Image
-            src={product.imageUrl}
-            alt={name}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            className="object-cover transition-transform duration-700 ease-[var(--ease-lux)] group-hover:scale-[1.06]"
-          />
+          <div className="img-skeleton absolute inset-0">
+            <Image
+              src={product.imageUrl}
+              alt={name}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              placeholder="blur"
+              blurDataURL={getBlur(product.imageUrl)}
+              quality={80}
+              className="object-cover transition-transform duration-700 ease-[var(--ease-lux)] group-hover:scale-[1.03]"
+            />
+          </div>
           <div className="absolute inset-0 bg-gradient-to-t from-panel via-transparent to-transparent opacity-80" />
           {product.isSignature && (
             <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-canvas/75 px-2.5 py-1 text-[0.62rem] font-bold uppercase tracking-[0.16em] text-gold backdrop-blur">
@@ -312,6 +318,9 @@ function QuickViewContent({
               alt={name}
               fill
               sizes="(max-width: 576px) 100vw, 576px"
+              placeholder="blur"
+              blurDataURL={getBlur(product.imageUrl)}
+              quality={80}
               className="object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-panel via-panel/30 to-transparent" />
@@ -397,7 +406,9 @@ function QuickViewContent({
             </div>
           </DialogBody>
 
-          <DialogFooter>
+          {/* Sticky action bar — always visible without scrolling, so the
+              order button is reachable on every viewport height. */}
+          <DialogFooter className="sticky bottom-0 z-10 border-t border-hairline-soft bg-canvas/85 glass-blur pt-4 shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.6)]">
             <Button
               variant="outline"
               onClick={() => {

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
@@ -169,7 +169,7 @@ export function ChipSelector({
             aria-pressed={isSel}
             onClick={() => onToggle(opt.value)}
             className={cn(
-              "inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold",
+              "inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-[border-color,background-color,color,box-shadow] duration-300 ease-[var(--ease-lux)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold",
               isSel
                 ? "border-transparent text-[#1d130a]"
                 : "border-hairline bg-canvas-2/60 text-cream-muted hover:border-gold/40 hover:text-cream"

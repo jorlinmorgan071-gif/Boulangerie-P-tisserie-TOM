@@ -21,24 +21,24 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL("https://boulangerie-patisserie-tom.example"), // replace with real domain at launch
   title: {
-    default: "Boulangerie Pâtisserie TOM — Artisan 24h/24 à Baconi Razel, Bamako",
+    default: "Boulangerie Pâtisserie TOM — Artisan 24h/24, 4 av. de la Beaucausière",
     template: "%s | Boulangerie Pâtisserie TOM",
   },
   description:
-    "Pains au levain, viennoiseries au beurre, pâtisseries fines et gâteaux sur-mesure — commandez en ligne, 24h/24 et 7j/7, à Baconi Razel, Bamako. 5,0★ sur Google. Livraison et retrait.",
+    "Pains au levain, viennoiseries au beurre, pâtisseries fines et gâteaux sur-mesure — commandez en ligne, 24h/24 et 7j/7, 4 av. de la Beaucausière. 5,0★ sur Google. Livraison et retrait.",
   keywords: [
-    "boulangerie Bamako",
-    "pâtisserie Bamako",
-    "Baconi Razel",
-    "gâteau anniversaire Bamako",
-    "commander pain Bamako",
+    "boulangerie artisanale",
+    "pâtisserie fine",
+    "Beaucausière",
+    "gâteau anniversaire sur-mesure",
+    "commander pain frais",
     "Boulangerie Pâtisserie TOM",
   ],
   openGraph: {
     title: "Boulangerie Pâtisserie TOM — Ouvert 24h/24 • 7j/7",
     description:
-      "Artisan boulangerie & pâtisserie à Baconi Razel, Bamako. Note 5,0★ (18 avis Google). Commander en ligne ou via WhatsApp +223 84 64 64 04.",
-    locale: "fr_ML",
+      "Artisan boulangerie & pâtisserie, 4 av. de la Beaucausière. Note 5,0★ (18 avis Google). Commander en ligne ou via WhatsApp +33 7 84 96 22 08.",
+    locale: "fr_FR",
     type: "website",
     images: [{ url: "/images/hero-cake.jpg", width: 800, height: 800 }],
   },
@@ -60,9 +60,8 @@ const jsonLd = {
   telephone: VERIFIED.phone,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Baconi Razel",
-    addressLocality: "Bamako",
-    addressCountry: "ML",
+    streetAddress: "4 avenue de la Beaucausière",
+    addressCountry: "FR",
   },
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",

@@ -1,26 +1,38 @@
 "use client";
 
 import * as React from "react";
+import { motion, type HTMLMotionProps } from "motion/react";
 import { cn } from "@/lib/utils";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
+type ShimmerButtonProps = Omit<HTMLMotionProps<"button">, "children"> & {
+  children: React.ReactNode;
+};
+
 /**
- * Magic UI — Shimmer Button pattern.
- * A gold sweep travels across the label; the sweep is disabled for
- * prefers-reduced-motion users (gradient stays static).
+ * Magic UI — Shimmer Button pattern, upgraded with tactile glass depth.
+ *
+ * The gold gradient now sits over a dark-glass base with a crisp inner
+ * top specular highlight, and the press feedback is a soft spring
+ * (scale 0.98) instead of a linear CSS transition. The gold sweep
+ * travels across the label; both the sweep and the press spring are
+ * disabled for prefers-reduced-motion users.
  */
 export function ShimmerButton({
   children,
   className,
   ...props
-}: React.ButtonHTMLAttributes<HTMLButtonElement>) {
+}: ShimmerButtonProps) {
   const reduced = usePrefersReducedMotion();
   return (
-    <button
+    <motion.button
+      whileTap={reduced ? undefined : { scale: 0.98 }}
+      transition={{ type: "spring", stiffness: 500, damping: 30 }}
       className={cn(
-        "group relative inline-flex h-13 cursor-pointer items-center justify-center overflow-hidden rounded-full px-8 font-semibold",
+        "group relative inline-flex h-13 cursor-pointer select-none items-center justify-center overflow-hidden rounded-full px-8 font-semibold",
         "bg-gradient-to-b from-[#e7c285] to-[#c9995a] text-[#231809]",
-        "shadow-[0_10px_30px_-8px_rgba(218,176,108,0.5)] transition-all duration-300 hover:shadow-[0_14px_44px_-8px_rgba(218,176,108,0.65)] hover:brightness-105 active:scale-[0.98]",
+        "shadow-[inset_0_1px_0_rgba(255,248,236,0.45),inset_0_-1px_0_rgba(94,58,18,0.35),0_10px_30px_-8px_rgba(218,176,108,0.5)]",
+        "transition-[box-shadow,filter] duration-300 ease-[var(--ease-lux)] hover:shadow-[inset_0_1px_0_rgba(255,248,236,0.5),inset_0_-1px_0_rgba(94,58,18,0.35),0_14px_44px_-8px_rgba(218,176,108,0.65)] hover:brightness-105",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold",
         className
       )}
@@ -36,7 +48,7 @@ export function ShimmerButton({
         )}
       />
       <span className="relative flex items-center gap-2">{children}</span>
-    </button>
+    </motion.button>
   );
 }
 

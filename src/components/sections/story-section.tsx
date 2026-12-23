@@ -6,6 +6,7 @@ import { Flame, Star } from "lucide-react";
 import { useLanguage } from "@/components/providers/language-provider";
 import { Reveal } from "@/components/motion/scroll-animations";
 import { VERIFIED } from "@/data/catalog";
+import { getBlur } from "@/lib/blur";
 
 /**
  * Split-screen editorial story block (21st.dev / Vengence-style curated
@@ -25,17 +26,20 @@ export function StorySection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid overflow-hidden rounded-3xl border border-hairline lg:grid-cols-2">
           {/* Image column */}
-          <div className="relative min-h-[320px] lg:min-h-[560px]">
+          <div className="img-skeleton relative min-h-[320px] lg:min-h-[560px]">
             <Image
               src="/images/story-baker.jpg"
               alt={t("storyImgAlt")}
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
+              placeholder="blur"
+              blurDataURL={getBlur("/images/story-baker.jpg")}
+              quality={80}
               className="object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-canvas/90 via-transparent to-canvas/30 lg:bg-gradient-to-r" />
             <div className="absolute bottom-6 left-6 right-6">
-              <div className="hairline-panel flex items-center gap-4 rounded-2xl p-4">
+              <div className="glass-panel glass-blur flex items-center gap-4 rounded-2xl p-4">
                 <Flame className="h-8 w-8 shrink-0 text-caramel" aria-hidden strokeWidth={1.5} />
                 <div>
                   <p className="text-sm font-semibold text-cream">{t("heroFreshNight")}</p>
@@ -61,7 +65,7 @@ export function StorySection() {
               {stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-2xl border border-hairline-soft bg-canvas-2/60 p-4 text-center"
+                  className="rounded-2xl border border-hairline-soft bg-canvas-2/60 p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.07)]"
                 >
                   <p
                     className={
@@ -83,7 +87,7 @@ export function StorySection() {
             <Reveal delay={0.28} className="flex flex-wrap items-center gap-4">
               <a
                 href="#carte"
-                className="inline-flex h-12 items-center rounded-full bg-gradient-to-b from-[#e7c285] to-[#c9995a] px-7 text-sm font-semibold text-[#231809] transition-all hover:shadow-[0_14px_40px_-8px_rgba(218,176,108,0.6)] hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                className="inline-flex h-12 items-center rounded-full bg-gradient-to-b from-[#e7c285] to-[#c9995a] px-7 text-sm font-semibold text-[#231809] shadow-[inset_0_1px_0_rgba(255,248,236,0.42),inset_0_-1px_0_rgba(94,58,18,0.3)] transition-[box-shadow,filter,transform] duration-300 ease-[var(--ease-lux)] hover:shadow-[0_14px_40px_-8px_rgba(218,176,108,0.6)] hover:brightness-105 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
               >
                 {t("storyCta")}
               </a>

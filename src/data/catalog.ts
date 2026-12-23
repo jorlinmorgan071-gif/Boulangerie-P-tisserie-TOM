@@ -34,20 +34,24 @@ import type {
 export const VERIFIED = {
   name: "Boulangerie Pâtisserie TOM",
   nameShort: "B.P. TOM",
-  /** Quartier Baconi Razel, Bamako, Mali */
-  locationFr: "Baconi Razel, Bamako, Mali",
-  locationEn: "Baconi Razel, Bamako, Mali",
-  phone: "+223 84 64 64 04",
+  /** Owner-provided address (WhatsApp, 23 Dec 2026) — city/postal code pending. */
+  locationFr: "4 av. de la Beaucausière",
+  locationEn: "4 av. de la Beaucausière",
+  /** Phone/WhatsApp updated per owner-provided contact card (WhatsApp, 23 Dec 2026). */
+  phone: "+33 7 84 96 22 08",
   /** wa.me handle uses the international number without "+" or spaces. */
-  whatsappNumber: "22384646404",
+  whatsappNumber: "33784962208",
+  /** Owner-provided email (WhatsApp, 23 Dec 2026). */
+  email: "boulangerie.thomas.viaduc@gmail.com",
   hoursFr: "Ouvert 24h/24 • 7j/7",
   hoursEn: "Open 24/7",
   rating: 5.0,
   reviewCount: 18,
   googlePhotoCount: 10,
-  mapsUrl: "https://maps.app.goo.gl/Ufzzif2zDckT4E7x5",
-  mapsDirectionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Baconi+Razel,+Bamako,+Mali",
-  /** Flat delivery fee for standard orders inside Bamako (placeholder — see CAKE_DELIVERY_FEE). */
+  /** Google Maps search for the shop — resolves by name + street. */
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Boulangerie+P%C3%A2tisserie+Thomas+4+Avenue+de+la+Beaucausi%C3%A8re",
+  mapsDirectionsUrl: "https://www.google.com/maps/dir/?api=1&destination=4+Avenue+de+la+Beaucausi%C3%A8re",
+  /** Flat local delivery fee (placeholder — see CAKE_DELIVERY_FEE). */
 } as const;
 
 /**
@@ -120,8 +124,8 @@ export const CATEGORIES: ProductCategory[] = [
     id: "patisseries",
     labelFr: "Pâtisseries Fines",
     labelEn: "Fine Pâtisserie",
-    taglineFr: "L'élégance parisienne, exécutée à Bamako.",
-    taglineEn: "Parisian elegance, executed in Bamako.",
+    taglineFr: "L'élégance parisienne, exécutée chaque matin.",
+    taglineEn: "Parisian elegance, executed every morning.",
   },
   {
     id: "gateaux",
@@ -141,7 +145,7 @@ export const CATEGORIES: ProductCategory[] = [
 
 /**
  * PLACEHOLDER MENU — every item, description, tag and price below is
- * editable and awaiting owner validation. Prices are realistic Bamako
+ * editable and awaiting owner validation. Prices are realistic placeholder
  * market placeholders in FCFA (XOF), NOT confirmed by the bakery.
  */
 export const PRODUCTS: Product[] = [
@@ -622,7 +626,7 @@ export const CAKE_FINISHES: CakeOption[] = [
 ];
 
 export const INSCRIPTION_FEE_FCFA = 0;
-/** Placeholder delivery fee within Bamako — confirm with owner. */
+/** Placeholder local delivery fee — confirm with owner. */
 export const CAKE_DELIVERY_FEE_FCFA = 3000;
 export const ORDER_DELIVERY_FEE_FCFA = 2000;
 export const INSCRIPTION_MAX_CHARS = 60;

@@ -1,5 +1,5 @@
 /**
- * WhatsApp concierge deep links — one-tap ordering at +223 84 64 64 04.
+ * WhatsApp concierge deep links — one-tap ordering at +33 7 84 96 22 08.
  * Message bodies are French-first (site default language).
  */
 
@@ -62,8 +62,8 @@ export function buildOrderWhatsAppUrl(order: Order): string {
   lines.push(
     "",
     order.fulfilment === "delivery"
-      ? "Livraison à domicile (Bamako)"
-      : "Retrait à Baconi Razel"
+      ? "Livraison à domicile"
+      : "Retrait à la boulangerie (4 av. de la Beaucausière)"
   );
   if (order.customerName) lines.push(`Nom : ${order.customerName}`);
   if (order.customerPhone) lines.push(`Téléphone : ${order.customerPhone}`);

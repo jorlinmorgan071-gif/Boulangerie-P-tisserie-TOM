@@ -5,9 +5,11 @@ import type { Product, ProductCategory } from "@/types/store";
 import { LanguageProvider } from "@/components/providers/language-provider";
 import { CartProvider } from "@/components/providers/cart-provider";
 import { ToastProvider } from "@/components/providers/toast-provider";
+import { SmoothScrollProvider } from "@/components/motion/smooth-scroll";
 import { ScrollProgress } from "@/components/motion/scroll-animations";
 import { SiteHeader } from "@/components/sections/site-header";
 import { HeroSection } from "@/components/sections/hero-section";
+import { ShowcaseSection } from "@/components/sections/showcase-section";
 import { MenuSection } from "@/components/sections/menu-section";
 import { CakeBuilderSection } from "@/components/sections/cake-builder-section";
 import { StorySection } from "@/components/sections/story-section";
@@ -34,20 +36,23 @@ export function AppShell({
     <LanguageProvider>
       <CartProvider products={products}>
         <ToastProvider>
-          <ScrollProgress />
-          <SiteHeader />
-          <main id="contenu" className="relative">
-            <HeroSection />
-            <MenuSection products={products} categories={categories} />
-            <CakeBuilderSection />
-            <StorySection />
-            <ReviewsSection />
-            <LocationSection />
-          </main>
-          <SiteFooter />
-          <CartDrawer />
-          <MobileOrderBar />
-          <FloatingCartTrigger />
+          <SmoothScrollProvider>
+            <ScrollProgress />
+            <SiteHeader />
+            <main id="contenu" className="relative">
+              <HeroSection />
+              <ShowcaseSection products={products} />
+              <MenuSection products={products} categories={categories} />
+              <CakeBuilderSection />
+              <StorySection />
+              <ReviewsSection />
+              <LocationSection />
+            </main>
+            <SiteFooter />
+            <CartDrawer />
+            <MobileOrderBar />
+            <FloatingCartTrigger />
+          </SmoothScrollProvider>
         </ToastProvider>
       </CartProvider>
     </LanguageProvider>

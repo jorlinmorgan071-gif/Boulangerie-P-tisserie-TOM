@@ -87,7 +87,7 @@ export interface CakeConfig {
   finishId: string;
   /** Hand-piped inscription on the cake (free-text, 60 chars max). */
   inscription: string;
-  /** "pickup" at Baconi Razel or "delivery" within Bamako. */
+  /** "pickup" at the bakery or "delivery". */
   fulfilment: "pickup" | "delivery";
   /** Requested date (ISO yyyy-mm-dd) — 24/7 scheduling. */
   date: string;

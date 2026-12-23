@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { Clock, MapPin, MessageCircle, Phone, Wheat } from "lucide-react";
+import { Clock, Mail, MapPin, MessageCircle, Phone, Wheat } from "lucide-react";
 import { useLanguage } from "@/components/providers/language-provider";
 import { VERIFIED } from "@/data/catalog";
 import { buildConciergeWhatsAppUrl, telUrl } from "@/lib/whatsapp";
@@ -96,6 +96,18 @@ export function SiteFooter() {
                 {VERIFIED.phone}
                 <span className="mt-0.5 block text-xs text-cream-muted">
                   {t("locationWhatsappDesc")}
+                </span>
+              </span>
+            </a>
+            <a
+              href={`mailto:${VERIFIED.email}`}
+              className="flex items-start gap-3 rounded-2xl border border-hairline bg-canvas-2/60 p-4 text-sm transition-colors hover:border-gold/60 focus-visible:outline-2 focus-visible:outline-gold"
+            >
+              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold-bright" aria-hidden />
+              <span className="break-all text-cream">
+                {VERIFIED.email}
+                <span className="mt-0.5 block text-xs text-cream-muted">
+                  {t("locationEmailDesc")}
                 </span>
               </span>
             </a>

@@ -2,7 +2,7 @@
 
 /* ==========================================================================
    Boulangerie Pâtisserie TOM — Design System
-   Dark-luxury Parisian-meets-Bamako editorial aesthetic
+   Dark-luxury Parisian editorial aesthetic
    ========================================================================== */
 
 @theme {
@@ -46,8 +46,10 @@
   --animate-float: float 7s ease-in-out infinite;
   --animate-float-slow: float 11s ease-in-out infinite;
   --animate-pulse-sage: pulse-sage 2.4s ease-in-out infinite;
+  --animate-soft-bob: soft-bob 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 
   --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-lux: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes marquee {
@@ -93,8 +95,50 @@
   }
 }
 
+@keyframes soft-bob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* Ken Burns drift for the showcase / hero crossfades (GPU transform only) */
+@keyframes kenburns-drift {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.045) translate3d(1.1%, -0.9%, 0);
+  }
+}
+
+/* Autoplay countdown fill for the showcase progress pills */
+@keyframes showcase-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Dark obsidian skeleton shimmer behind lazy images */
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
 html {
-  scroll-behavior: smooth;
+  /* Smooth scrolling is owned by Lenis (see SmoothScrollProvider). Native
+     CSS smooth scroll fights Lenis' frame-accurate positioning. */
+  scroll-behavior: initial;
   color-scheme: dark;
 }
 
@@ -174,6 +218,188 @@ body {
   );
   border: 1px solid var(--color-hairline);
   box-shadow: var(--shadow-panel);
+}
+
+/* ==========================================================================
+   Tactile dark-glass system
+   .glass-tactile — interactive surfaces (buttons, pills, chips):
+   layered translucency over a warm obsidian base, crisp inner top
+   specular highlight, hairline border, and a refraction sheen that
+   sweeps across on hover. GPU-cheap: only gradients + a transform.
+   ========================================================================== */
+.glass-tactile {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.07),
+      rgba(255, 255, 255, 0.02) 46%,
+      rgba(255, 255, 255, 0.045)
+    ),
+    rgba(14, 10, 8, 0.55);
+  /* Blur value behind a custom property: Lightning CSS (Tailwind v4 /
+     Turbopack pipeline) rewrites literal backdrop-filter declarations to the
+     -webkit- prefix only, which Chromium then drops entirely — var() values
+     pass through untouched, so the blur survives in every browser. */
+  --glass-blur: blur(20px) saturate(1.25);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 10px 32px -14px rgba(0, 0, 0, 0.7);
+  transition:
+    transform 0.45s var(--ease-lux),
+    box-shadow 0.45s var(--ease-lux),
+    border-color 0.45s var(--ease-lux);
+}
+.glass-tactile:hover {
+  border-color: rgba(218, 176, 108, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 14px 40px -14px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(218, 176, 108, 0.14);
+}
+.glass-tactile:active {
+  transform: scale(0.98);
+}
+/* Refraction sheen sweep */
+.glass-tactile::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 32%,
+    rgba(255, 248, 236, 0.08) 44%,
+    rgba(255, 248, 236, 0.15) 50%,
+    rgba(255, 248, 236, 0.08) 56%,
+    transparent 68%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.9s var(--ease-lux);
+  pointer-events: none;
+}
+.glass-tactile:hover::before,
+.glass-tactile:focus-visible::before {
+  transform: translateX(130%);
+}
+
+/* .glass-panel — smoked-glass depth for elevated cards & modals.
+   Layered translucent surface + inner edge highlight + ambient drop
+   shadow. Static (no runtime blur) so large grids stay GPU-cheap;
+   pair with .glass-blur when the surface floats over imagery. */
+.glass-panel {
+  background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.05),
+      rgba(255, 255, 255, 0.015) 42%,
+      rgba(255, 255, 255, 0.028)
+    ),
+    linear-gradient(180deg, rgba(30, 23, 18, 0.92), rgba(21, 16, 12, 0.95));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+    0 18px 40px -12px rgba(0, 0, 0, 0.65),
+    0 4px 12px -2px rgba(0, 0, 0, 0.5);
+}
+
+/* .glass-blur — opt-in backdrop blur for floating glass over imagery
+   (header elevated state, drawers, dialogs, hero chips). */
+.glass-blur {
+  /* Same var() guard as .glass-tactile — see note there. */
+  --glass-blur: blur(24px) saturate(1.2);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+/* Ken Burns drift layers (showcase slideshow + hero ambience) */
+.kenburns {
+  animation: kenburns-drift 9.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform;
+}
+.kenburns-reverse {
+  animation-direction: reverse;
+}
+
+/* Showcase autoplay progress fill (transform-only) */
+.showcase-progress-fill {
+  transform-origin: left center;
+  animation-name: showcase-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+/* Dark obsidian skeleton shimmer behind lazy-loading images */
+.img-skeleton {
+  background: linear-gradient(100deg, #17110c 40%, #241b14 50%, #17110c 60%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.8s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Radix modal / drawer enter & exit (data-state driven)
+   Hand-rolled replacements for tailwindcss-animate semantics — Radix keeps
+   the node mounted until the closing animation ends, so exits animate too.
+   Transform + opacity only; the global reduced-motion rule makes them
+   instantaneous for users who prefer less motion.
+   ========================================================================== */
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes modal-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes modal-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes modal-zoom-out {
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes drawer-in-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes drawer-out-right {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.modal-overlay[data-state="open"] {
+  animation: modal-fade-in 260ms var(--ease-lux) both;
+}
+.modal-overlay[data-state="closed"] {
+  animation: modal-fade-out 260ms var(--ease-lux) both;
+}
+.modal-centered[data-state="open"] {
+  animation: modal-zoom-in 380ms var(--ease-lux) both;
+}
+.modal-centered[data-state="closed"] {
+  animation: modal-zoom-out 300ms var(--ease-lux) both;
+}
+.modal-drawer-right[data-state="open"] {
+  animation: drawer-in-right 420ms var(--ease-lux) both;
+}
+.modal-drawer-right[data-state="closed"] {
+  animation: drawer-out-right 320ms var(--ease-lux) both;
 }
 
 .gold-text {

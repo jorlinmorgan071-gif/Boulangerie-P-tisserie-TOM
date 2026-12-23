@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, useScroll, useSpring, type HTMLMotionProps } from "framer-motion";
+import { motion, useScroll, useSpring, type HTMLMotionProps } from "motion/react";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
 /**

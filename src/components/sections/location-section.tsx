@@ -10,9 +10,10 @@ import { OpenStatusBadge } from "@/components/kokonut/open-status-badge";
 import { Button } from "@/components/ui/button";
 import { VERIFIED } from "@/data/catalog";
 import { buildConciergeWhatsAppUrl, telUrl } from "@/lib/whatsapp";
+import { getBlur } from "@/lib/blur";
 
 /**
- * Trust & location — directions card for Baconi Razel, click-to-call,
+ * Trust & location — directions card for 4 av. de la Beaucausière, click-to-call,
  * WhatsApp concierge, 24/7 callout, rating proof.
  */
 export function LocationSection() {
@@ -32,12 +33,15 @@ export function LocationSection() {
         <div className="mt-12 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
           {/* Directions card */}
           <Reveal className="hairline-panel relative overflow-hidden rounded-3xl">
-            <div className="relative h-56 sm:h-64">
+            <div className="img-skeleton relative h-56 sm:h-64">
               <Image
                 src="/images/bread-artisan.jpg"
                 alt={t("locationImgAlt")}
                 fill
                 sizes="(max-width: 1024px) 100vw, 640px"
+                placeholder="blur"
+                blurDataURL={getBlur("/images/bread-artisan.jpg")}
+                quality={80}
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-panel via-panel/40 to-transparent" />
@@ -71,6 +75,12 @@ export function LocationSection() {
                 >
                   {VERIFIED.phone}
                 </a>
+                <a
+                  href={`mailto:${VERIFIED.email}`}
+                  className="mt-1 block text-[0.78rem] break-all text-cream-muted transition-colors hover:text-cream focus-visible:outline-2 focus-visible:outline-gold"
+                >
+                  {VERIFIED.email}
+                </a>
               </InfoTile>
 
               <div className="sm:col-span-3 flex flex-col gap-2.5 sm:flex-row">
@@ -78,14 +88,14 @@ export function LocationSection() {
                   href={VERIFIED.mapsDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full border border-hairline bg-canvas-2/70 font-semibold text-cream transition-all hover:border-gold/45 hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  className="glass-tactile inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full font-semibold text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                 >
                   <Navigation className="h-4 w-4 text-gold" aria-hidden />
                   {t("locationDirections")}
                 </a>
                 <a
                   href={telUrl}
-                  className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#e7c285] to-[#c9995a] font-semibold text-[#231809] transition-all hover:shadow-[0_14px_40px_-8px_rgba(218,176,108,0.6)] hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#e7c285] to-[#c9995a] font-semibold text-[#231809] shadow-[inset_0_1px_0_rgba(255,248,236,0.42),inset_0_-1px_0_rgba(94,58,18,0.3)] transition-[box-shadow,filter,transform] duration-300 ease-[var(--ease-lux)] hover:shadow-[0_14px_40px_-8px_rgba(218,176,108,0.6)] hover:brightness-105 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                 >
                   <Phone className="h-4 w-4" aria-hidden />
                   {t("locationCall")}
